@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+set -e
+
+# Adjust path if .git is one level above gradlew (e.g., "./src/gradlew")
+GRADLEW="../src/gradlew"
+
+echo "Running ktlintCheck and detekt..."
+"$GRADLEW" ktlintCheck detekt
