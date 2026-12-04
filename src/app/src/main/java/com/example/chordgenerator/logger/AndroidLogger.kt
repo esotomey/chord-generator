@@ -2,6 +2,19 @@ package com.example.chordgenerator.logger
 
 import android.util.Log
 
+/**
+ *
+ * A Logger
+ *
+ * This class allows us to forward the logging tags and messages
+ * to the actual android.util.log, depending on the nullity of
+ * the throwable.
+ *
+ * @property isDebug: If true, authorizes Verbose and Debug.
+ * @constructor creates an AndroidLogger with verbose and debugging logging authorized.
+ *
+ */
+
 class AndroidLogger(
     private val isDebug: Boolean = true,
 ) : Logger {

@@ -7,6 +7,20 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 
+/**
+ *
+ * A Chord State for the UI
+ *
+ * This class allows to create a single immutable
+ * snapshot of what the screen needs.
+ *
+ * @property chord: the Chord to display
+ * @property allowSuspensions: whether suspensions are allowed in the Chord
+ * @property allowExtensions: whether extensions are allowed in the Chord
+ * @property allowAddTones: whether addTones are allowed in the Chord
+ *
+ *  @constructor creates an empty chord state
+ */
 data class ChordUiState(
     val chord: Chord? = null,
     val allowSuspensions: Boolean = true,
@@ -15,6 +29,13 @@ data class ChordUiState(
     val errorMessage: String? = null,
 )
 
+/**
+ * A class that generates and modifies the Chord and all
+ * that is required for the user to manage on the screen.
+ *
+ * @property generator: the automatic Chord generator
+ * @property logger
+ */
 class ChordViewModel(
     private val generator: ChordGenerator,
     private val logger: Logger,
@@ -27,43 +48,53 @@ class ChordViewModel(
     }
 
     fun generateChord() {
+        val tag: String = "ChordViewModel"
+        logger.verbose(tag, "current = _uiState.value")
         val current = _uiState.value
-        logger.debug("ChordViewModel", "Current _uiState.value: $current")
+        logger.debug(tag, "Current _uiState.value: $current")
         try {
+            logger.verbose(tag, "Construction: 'generated' value")
             val generated =
                 generator.generate(
                     allowSuspensions = current.allowSuspensions,
                     allowExtensions = current.allowExtensions,
                     allowAddTones = current.allowAddTones,
                 )
-            logger.debug("ChordViewModel", "Generated chord: $generated")
+            logger.debug(tag, "Generated chord: $generated")
+            logger.verbose(tag, "_uiState update")
             _uiState.update { state ->
                 state.copy(
                     chord = generated,
                     errorMessage = null,
                 )
             }
-            logger.debug("ChordViewModel", "Updated uiState: $_uiState.value")
+            logger.debug(tag, "Updated uiState: $_uiState.value")
         } catch (e: IllegalArgumentException) {
             _uiState.update { state ->
                 state.copy(errorMessage = e.message)
             }
-            logger.warn("ChordViewModel", "Generation of chord resulted in an error.", e)
+            logger.warn(tag, "Generation of chord resulted in an error.", e)
         }
     }
 
     fun setAllowSuspensions(enabled: Boolean) {
+        val tag: String = "ChordViewModel"
+        logger.verbose(tag, "_uiState update")
         _uiState.update { it.copy(allowSuspensions = enabled) }
-        logger.debug("ChordViewModel", "Suspensions allowed: $enabled")
+        logger.debug(tag, "Suspensions allowed: $enabled")
     }
 
     fun setAllowExtensions(enabled: Boolean) {
+        val tag: String = "ChordViewModel"
+        logger.verbose(tag, "_uiState update")
         _uiState.update { it.copy(allowExtensions = enabled) }
-        logger.debug("ChordViewModel", "Extensions allowed: $enabled")
+        logger.debug(tag, "Extensions allowed: $enabled")
     }
 
     fun setAllowAddTones(enabled: Boolean) {
+        val tag: String = "ChordViewModel"
+        logger.verbose(tag, "_uiState update")
         _uiState.update { it.copy(allowAddTones = enabled) }
-        logger.debug("ChordViewModel", "AddTones allowed: $enabled")
+        logger.debug(tag, "AddTones allowed: $enabled")
     }
 }

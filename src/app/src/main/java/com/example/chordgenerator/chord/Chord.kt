@@ -8,6 +8,20 @@ import com.example.chordgenerator.enums.SeventhFlavor
 import com.example.chordgenerator.enums.Suspension
 import kotlin.collections.all
 
+/**
+ * A class for creating Chords
+ * A class that creates a valid musical Chord, according to some rules.
+ * @property rootNote: the root note of the Chord
+ * @property quality: whether the Chord is Major or Minor
+ * @property suspension: whether the Chord is suspended
+ * @property seventhFlavor: if there is an extension, sets if it
+ *      is major or minor.
+ * @property extension: sets the extension of the Chord
+ * @property addTones: lists the possible tones added to the Chord
+ * @constructor creates a triad (major or minor chord with no suspension
+ * no extension, and no added tone.)
+ */
+
 data class Chord(
     val rootNote: Notes,
     val quality: Quality,

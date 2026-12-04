@@ -7,9 +7,27 @@ import com.example.chordgenerator.enums.SeventhFlavor
 import com.example.chordgenerator.enums.Suspension
 import kotlin.random.Random
 
+/**
+ *
+ * A class that generates a valid Chord
+ *
+ * @property random: the number of generated chords before returning to the first one
+ *
+ * @constructor creates a Chord Generator
+ */
 class ChordGenerator(
     private val random: Random = Random.Default,
 ) {
+    /**
+     * @param allowSuspensions: Sets whether the suspensions are allowed in the Chord or not
+     * @param allowExtensions: Sets Whether the extensions are allowed in the Chord or not
+     * @param allowAddTones: Sets whether the added tones are allowed in the Chord or not
+     * @param allowedRoots: Sets the root notes we want the chord to have
+     * @param allowedQualities: Sets the qualities (major, minor) we want the chord to have
+     *
+     * @return a Chord almost randomly chosen
+     * (almost because the Chord has to follow some rules)
+     */
     fun generate(
         allowSuspensions: Boolean = true,
         allowExtensions: Boolean = true,
