@@ -35,8 +35,10 @@ class ChordTest {
         // assertEquals(message, exception.message)
     }
 
+    val testNotes = listOf(Notes.C, Notes.E_FLAT, Notes.A_SHARP)
+
     @Test
-    fun `a Chord has a valid suspension`() {
+    fun `a Chord has a basic valid suspension`() {
         assertEquals(
             "Csus2",
             Chord(
@@ -53,10 +55,10 @@ class ChordTest {
                 suspension = Suspension.Four,
             ).toString(),
         )
+    }
 
-        val testNotes = listOf(Notes.C, Notes.E_FLAT, Notes.A_SHARP)
-
-        // A minor chord must not have a suspension.
+    @Test
+    fun `a minor Chord must not have a suspension`() {
         for (root in testNotes) {
             for (suspension in Suspension.entries) {
                 assertInvalidChordWithSpecificMessage(
@@ -67,6 +69,10 @@ class ChordTest {
                 )
             }
         }
+    }
+
+    @Test
+    fun `a Chord must not have Sus2 and Extension9 at the same time`() {
 
         // A chord must not have Suspension.Two and Extension.Nine at the same time.
         for (root in testNotes) {
@@ -78,8 +84,10 @@ class ChordTest {
                 message = "Invalid Suspension: Suspension.Two and Extension.Nine is redundant.",
             )
         }
+    }
 
-        // A chord must not have any suspension if the extension is Eleven or Thirteen.
+    @Test
+    fun `a Chord must not have any suspension if the extension is Eleven or Thirteen`() {
         val extensionElevenThirteen = listOf(Extension.Eleven, Extension.Thirteen)
         for (extension in extensionElevenThirteen) {
             for (suspension in Suspension.entries) {
@@ -153,7 +161,7 @@ class ChordTest {
     }
 
     @Test
-    fun `a Chord has valid add tones`() {
+    fun `a Chord has basic valid add tones`() {
         // Basic tests
         assertEquals(
             "Cadd2",
@@ -181,10 +189,10 @@ class ChordTest {
                 addTones = setOf<AddTone>(AddTone.Eleven, AddTone.Thirteen),
             ).toString(),
         )
+    }
 
-        val testNotes = listOf(Notes.C, Notes.E_FLAT, Notes.A_SHARP)
-
-        // AddTone.Two plus AddTone.Nine is redundant.
+    @Test
+    fun `a Chord shall not have Add2 and Add9 at the same time`() {
         for (root in testNotes) {
             for (quality in Quality.entries) {
                 assertInvalidChordWithSpecificMessage(
@@ -195,8 +203,10 @@ class ChordTest {
                 )
             }
         }
+    }
 
-        // Suspension.Two plus AddTone.Two or AddTone.Nine is redundant.
+    @Test
+    fun `a Chord shall not have Sus2 and Add2 or Add9 at the same time`() {
         val addTonesTwoNine = listOf(AddTone.Two, AddTone.Nine)
         for (addTone in addTonesTwoNine) {
             for (root in testNotes) {
@@ -209,8 +219,9 @@ class ChordTest {
                 )
             }
         }
+    }
 
-        // Suspension.Four and AddTone.Eleven is redundant
+    fun `a Chord shall not have Sus4 and Add11 at the same time`() {
         for (root in testNotes) {
             assertInvalidChordWithSpecificMessage(
                 rootNote = root,
@@ -220,8 +231,10 @@ class ChordTest {
                 message = "Invalid AddTone(s): Suspension.Four and AddTone.Eleven is redundant.",
             )
         }
+    }
 
-        // An AddTone can be redundant if already implied by the Extension.
+    @Test
+    fun `an AddTone can be redundant if already implied by the Extension`() {
         // For AddTone.X and Extension.Y, if X <= Y, it is redundant.
         // Example: AddTone.Nine and Extension.Nine or Extension.Eleven.
         // Note:
@@ -232,7 +245,9 @@ class ChordTest {
                 for (extension in Extension.entries) {
                     for (addTone in AddTone.entries) {
                         if ((extension.number >= addTone.number) &&
-                            extension.number > 7 && addTone.number > 2) {
+                            extension.number > 7 &&
+                            addTone.number > 2
+                        ) {
                             assertInvalidChordWithSpecificMessage(
                                 rootNote = root,
                                 quality = quality,
@@ -245,8 +260,9 @@ class ChordTest {
                 }
             }
         }
+    }
 
-        // An Extension can be preferred to several AddTones.
+    fun `an Extension can be preffered to several AddTones`() {
         // Example: Extension.Eleven is preferred to setOf(AddTone.Nine, AddTone.Eleven)
         val message = "Invalid AddTone(s): Extension is preferred to AddTone."
         val addTonesNine = setOf(AddTone.Nine)

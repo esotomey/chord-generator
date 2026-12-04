@@ -1,6 +1,8 @@
 package com.example.chordgenerator
 
-enum class SeventhFlavor(val string: String) {
+enum class SeventhFlavor(
+    val string: String,
+) {
     Major("M"),
-    MinorOrDominant("")
+    MinorOrDominant(""),
 }

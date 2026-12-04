@@ -1,6 +1,8 @@
 package com.example.chordgenerator
 
-enum class Notes(val string: String) {
+enum class Notes(
+    val string: String,
+) {
     C("C"),
     C_SHARP("C#"),
     D_FLAT("D♭"),
@@ -17,5 +19,5 @@ enum class Notes(val string: String) {
     A("A"),
     A_SHARP("A#"),
     B_FLAT("B♭"),
-    B("B")
+    B("B"),
 }

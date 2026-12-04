@@ -8,7 +8,7 @@ data class Chord(
     val suspension: Suspension? = null,
     val seventhFlavor: SeventhFlavor? = null,
     val extension: Extension? = null,
-    val addTones: Set<AddTone> = emptySet()
+    val addTones: Set<AddTone> = emptySet(),
 ) {
     init {
         validateSuspensionWithQuality()
@@ -18,7 +18,6 @@ data class Chord(
     }
 
     private fun validateSuspensionWithQuality() {
-
         // A minor chord must not have a suspension.
         if (suspension != null) {
             require(quality != Quality.Minor) {
@@ -28,12 +27,11 @@ data class Chord(
     }
 
     private fun validateSuspensionWithExtensions() {
-
         // A chord must not have any suspension if the extension is Eleven or Thirteen.
         if (suspension != null) {
             require(!listOf(Extension.Eleven, Extension.Thirteen).contains(extension)) {
                 "Invalid Suspension: Suspension added to Extension.Eleven or " +
-                        "Extension.Thirteen is redundant"
+                    "Extension.Thirteen is redundant"
             }
         }
 
@@ -46,7 +44,6 @@ data class Chord(
     }
 
     private fun validateAddTonesWithSuspensions() {
-
         // AddTone.Two plus AddTone.Nine is redundant.
         if (addTones.isNotEmpty()) {
             require(!addTones.containsAll(setOf(AddTone.Two, AddTone.Nine))) {
@@ -55,14 +52,15 @@ data class Chord(
         }
 
         // Suspension.Two plus AddTone.Two or AddTone.Nine is redundant
+        // and
+        // Suspension.Four and AddTone.Eleven is redundant
         if (suspension == Suspension.Two) {
             require(!(addTones.contains(AddTone.Two) || addTones.contains(AddTone.Nine))) {
                 "Invalid AddTones(s): Suspension.Two and AddTone.Two or AddTone.Nine is redundant."
             }
         }
 
-        // Suspension.Four and AddTone.Eleven is redundant
-        else if (suspension == Suspension.Four) {
+        if (suspension == Suspension.Four) {
             require(!addTones.contains(AddTone.Eleven)) {
                 "Invalid AddTone(s): Suspension.Four and AddTone.Eleven is redundant."
             }
@@ -73,9 +71,8 @@ data class Chord(
         // An AddTone can be redundant if already implied by the Extension.
         val messageRedundancyImplied = "Invalid AddTone(s): AddTone is implied by the Extension."
         if (addTones.contains(AddTone.Two)) {
-            require(extension?.number == 7 || extension == null) {messageRedundancyImplied}
-        }
-        else if (extension != null){
+            require(extension?.number == Extension.Seven.number || extension == null) { messageRedundancyImplied }
+        } else if (extension != null) {
             require(addTones.all { it.number > extension.number }) {
                 messageRedundancyImplied
             }
@@ -83,14 +80,12 @@ data class Chord(
 
         // An Extension can be preferred to several AddTones.
         val messageExtensionOverAddTone = "Invalid AddTone(s): Extension is preferred to AddTone."
-        if (extension?.number == 7) {
-            require(!addTones.contains(AddTone.Nine)) {messageExtensionOverAddTone}
-        }
-        else if (extension?.number == 9) {
-            require(addTones.all { it.number == 13 }) {messageExtensionOverAddTone}
-        }
-        else if (extension?.number == 11) {
-            require(addTones.isEmpty()) {messageExtensionOverAddTone}
+        if (extension?.number == Extension.Seven.number) {
+            require(!addTones.contains(AddTone.Nine)) { messageExtensionOverAddTone }
+        } else if (extension?.number == Extension.Nine.number) {
+            require(addTones.all { it.number == Extension.Thirteen.number }) { messageExtensionOverAddTone }
+        } else if (extension?.number == Extension.Eleven.number) {
+            require(addTones.isEmpty()) { messageExtensionOverAddTone }
         }
     }
 

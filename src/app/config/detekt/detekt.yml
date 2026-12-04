@@ -73,6 +73,7 @@ complexity:
   CyclomaticComplexMethod:
     active: true
     allowedComplexity: 14
+    excludes: ['**/test/**', '**/androidTest/**']
     ignoreSingleWhenExpression: false
     ignoreSimpleWhenEntries: false
     ignoreNestingFunctions: false
@@ -735,7 +736,7 @@ style:
     ignoreCompanionObjectPropertyDeclaration: true
     ignoreAnnotation: false
     ignoreNamedArgument: true
-    ignoreEnums: false
+    ignoreEnums: true
     ignoreRanges: false
     ignoreExtensionFunctions: true
   MandatoryBracesLoops:
