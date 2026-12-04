@@ -1,5 +1,12 @@
 package com.example.chordgenerator
 
+import com.example.chordgenerator.chord.Chord
+import com.example.chordgenerator.enums.AddTone
+import com.example.chordgenerator.enums.Extension
+import com.example.chordgenerator.enums.Notes
+import com.example.chordgenerator.enums.Quality
+import com.example.chordgenerator.enums.SeventhFlavor
+import com.example.chordgenerator.enums.Suspension
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
@@ -73,7 +80,6 @@ class ChordTest {
 
     @Test
     fun `a Chord must not have Sus2 and Extension9 at the same time`() {
-
         // A chord must not have Suspension.Two and Extension.Nine at the same time.
         for (root in testNotes) {
             assertInvalidChordWithSpecificMessage(

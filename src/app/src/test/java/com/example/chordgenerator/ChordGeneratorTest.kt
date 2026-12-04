@@ -1,5 +1,8 @@
 package com.example.chordgenerator
 
+import com.example.chordgenerator.chord.ChordGenerator
+import com.example.chordgenerator.enums.Notes
+import com.example.chordgenerator.enums.Quality
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows

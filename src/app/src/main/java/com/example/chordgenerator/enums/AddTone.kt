@@ -1,4 +1,4 @@
-package com.example.chordgenerator
+package com.example.chordgenerator.enums
 
 enum class AddTone(
     val number: Int,

@@ -1,5 +1,10 @@
-package com.example.chordgenerator
-
+package com.example.chordgenerator.chord
+import com.example.chordgenerator.enums.AddTone
+import com.example.chordgenerator.enums.Extension
+import com.example.chordgenerator.enums.Notes
+import com.example.chordgenerator.enums.Quality
+import com.example.chordgenerator.enums.SeventhFlavor
+import com.example.chordgenerator.enums.Suspension
 import kotlin.random.Random
 
 class ChordGenerator(
