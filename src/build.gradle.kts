@@ -4,4 +4,5 @@ plugins {
     alias(libs.plugins.kotlin.compose) apply false
     id("org.jlleitschuh.gradle.ktlint") version "14.2.0" apply false
     id("dev.detekt") version "2.0.0-alpha.7" apply false
+    id("org.jetbrains.dokka") version "2.3.0"
 }
