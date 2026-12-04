@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
 set -e
 
-# Adjust path if .git is one level above gradlew (e.g., "./src/gradlew")
-GRADLEW="../src/gradlew"
+REPO_ROOT="$(git rev-parse --show-toplevel)"
+GRADLEW="$REPO_ROOT/src/gradlew"
 
 echo "Running ktlintCheck and detekt..."
-"$GRADLEW" ktlintCheck detekt
+"$GRADLEW" -p "$REPO_ROOT/src" ktlintCheck detekt
